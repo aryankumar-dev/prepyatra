@@ -3,7 +3,9 @@
 import axios from 'axios';
 
 const http = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000',
+  // Same-origin: requests go to /api/* on the frontend and are proxied to the
+  // backend by the rewrite in next.config.mjs, so auth cookies are first-party.
+  baseURL: '',
   withCredentials: true,
 });
 
