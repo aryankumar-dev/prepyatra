@@ -61,23 +61,23 @@ function TutorRequests() {
             <h2 className="flex items-center gap-3 text-2xl font-bold tracking-tight sm:text-3xl"><span className="h-7 w-1.5 rounded-full bg-primary" />Your Accepted Courses</h2>
             <p className="mt-2 text-muted-foreground">Courses students have accepted you to tutor for.</p>
 
-            <div className="mt-6 space-y-3">
+            <div className="mt-6 grid gap-3 md:grid-cols-2">
                 {jobs.length === 0 && (
-                    <Card>
-                        <CardContent className="py-8 text-center text-muted-foreground">
+                    <Card className="border-dashed bg-transparent">
+                        <CardContent className="py-10 text-center text-muted-foreground">
                             No accepted tutoring jobs yet.
                         </CardContent>
                     </Card>
                 )}
                 {jobs.map((job) => (
-                    <Card key={job._id}>
+                    <Card key={job._id} className="bg-card/60 transition hover:-translate-y-0.5 hover:border-primary/40">
                         <CardContent className="flex flex-wrap items-center justify-between gap-3">
                             <div>
                                 <p className="font-bold">{job.courseId?.title}</p>
                                 <p className="text-sm text-muted-foreground">Student: {job.studentId?.fullName} ({job.studentId?.email})</p>
                             </div>
                             <div className="flex items-center gap-2">
-                                <Badge>₹{job.price}</Badge>
+                                <span className="text-lg font-extrabold text-primary">₹{job.price}</span>
                                 <Badge variant="secondary"><CheckCircle2 className="mr-1 size-3.5" /> accepted</Badge>
                             </div>
                         </CardContent>
@@ -88,21 +88,21 @@ function TutorRequests() {
             <h2 className="mt-12 flex items-center gap-3 text-2xl font-bold tracking-tight sm:text-3xl"><span className="h-7 w-1.5 rounded-full bg-primary" />Open Tuition Requests</h2>
             <p className="mt-2 text-muted-foreground">Students looking for a tutor. Express interest with a price to make an offer.</p>
 
-            <div className="mt-6 space-y-3">
+            <div className="mt-6 grid gap-3 md:grid-cols-2">
                 {requests.length === 0 && (
-                    <Card>
-                        <CardContent className="py-8 text-center text-muted-foreground">
+                    <Card className="border-dashed bg-transparent">
+                        <CardContent className="py-10 text-center text-muted-foreground">
                             No open requests right now — check back later.
                         </CardContent>
                     </Card>
                 )}
                 {requests.map((req) => (
-                    <Card key={req._id}>
+                    <Card key={req._id} className="bg-card/60 transition hover:-translate-y-0.5 hover:border-primary/40">
                         <CardContent className="flex flex-wrap items-center justify-between gap-3">
                             <div>
                                 <p className="font-bold">{req.courseId?.title}</p>
                                 <p className="text-sm text-muted-foreground">Requested by {req.studentId?.fullName}</p>
-                                {req.message && <p className="mt-1 text-sm">{req.message}</p>}
+                                {req.message && <p className="mt-2 line-clamp-2 rounded-lg bg-muted/50 px-3 py-2 text-sm">{req.message}</p>}
                             </div>
                             <Button onClick={() => setSelected(req)}>
                                 <HandCoins /> I&apos;m Interested

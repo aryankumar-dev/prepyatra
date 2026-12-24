@@ -3,7 +3,6 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext.jsx';
-import { Skeleton } from "@/components/ui/skeleton.jsx";
 
 const PrivateRoute = ({ children }) => {
   const { user, loading } = useAuth();
@@ -18,8 +17,8 @@ const PrivateRoute = ({ children }) => {
   if (loading || !user) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-3 px-6">
-        <Skeleton className="h-10 w-64" />
-        <Skeleton className="h-6 w-48" />
+        <span className="flex size-12 animate-pulse items-center justify-center rounded-2xl bg-primary text-xl font-extrabold text-primary-foreground">P</span>
+        <p className="text-sm text-muted-foreground">Loading your workspace…</p>
       </div>
     );
   }

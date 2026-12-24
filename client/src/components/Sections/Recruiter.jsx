@@ -78,8 +78,8 @@ function Recruiter() {
             <p className="mt-2 text-muted-foreground">Never lose track of your valuable recruiter connections.</p>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                <p className="font-bold">{contacts.length} Active Contacts</p>
-                <Button onClick={handleAddShow}>
+                <div className="flex items-center gap-2"><p className="font-bold">Active Contacts</p><span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">{contacts.length}</span></div>
+                <Button onClick={handleAddShow} className="shadow-lg shadow-primary/20">
                     <Plus /> Add New Contact
                 </Button>
                 <RecruiterModal
@@ -90,9 +90,9 @@ function Recruiter() {
                 />
             </div>
 
-            <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+            <div className="mt-4 overflow-x-auto rounded-2xl border border-border/60 bg-card/40">
                 <Table>
-                    <TableHeader>
+                    <TableHeader className="bg-muted/40">
                         <TableRow>
                             <TableHead>Name</TableHead>
                             <TableHead>Company</TableHead>
@@ -105,13 +105,18 @@ function Recruiter() {
                         </TableRow>
                     </TableHeader>
                     <TableBody>
+                        {contacts.length === 0 && (
+                            <TableRow>
+                                <TableCell colSpan={8} className="py-12 text-center text-muted-foreground">No recruiter contacts yet — click <span className="font-semibold text-primary">Add New Contact</span> to save your first one.</TableCell>
+                            </TableRow>
+                        )}
                         {contacts.map(contact => (
                             <TableRow key={contact._id}>
-                                <TableCell>{contact.name}</TableCell>
+                                <TableCell className="font-medium">{contact.name}</TableCell>
                                 <TableCell>{contact.company}</TableCell>
                                 <TableCell>{contact.appliedFor}</TableCell>
-                                <TableCell>{contact.email}</TableCell>
-                                <TableCell>{contact.followUpDate || "N/A"}</TableCell>
+                                <TableCell className="text-muted-foreground">{contact.email}</TableCell>
+                                <TableCell className="whitespace-nowrap">{contact.followUpDate || "—"}</TableCell>
                                 <TableCell>
                                     <Badge variant={STATUS_VARIANT[contact.status] || "secondary"}>{contact.status}</Badge>
                                 </TableCell>

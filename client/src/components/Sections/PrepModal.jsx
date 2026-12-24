@@ -61,7 +61,7 @@ function PrepModal({ show, handleClose, editMode, log }) {
 
     return (
         <Dialog open={show} onOpenChange={(open) => !open && handleClose()}>
-            <DialogContent>
+            <DialogContent className="sm:max-w-lg">
                 <DialogHeader>
                     <DialogTitle>{editMode ? "Edit Prep Log" : "Add New Prep Log"}</DialogTitle>
                 </DialogHeader>

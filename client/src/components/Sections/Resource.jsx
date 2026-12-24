@@ -66,7 +66,7 @@ function Resource() {
             <p className="mt-2 text-muted-foreground">Hand-picked resources based on the course you&apos;re preparing for.</p>
 
             {!user?.courseId ? (
-                <Card className="mt-6">
+                <Card className="mt-6 border-dashed bg-gradient-to-br from-primary/10 via-card to-card">
                     <CardContent className="flex flex-col items-center gap-3 py-10 text-center">
                         <p className="font-bold">Select a course to see resources</p>
                         <p className="text-muted-foreground">Pick the course you&apos;re preparing for and we&apos;ll show tailored resources here.</p>
@@ -90,20 +90,26 @@ function Resource() {
                 </Card>
             ) : (
                 <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {resources.length === 0 && (
+                        <div className="col-span-full rounded-2xl border border-dashed border-border/80 px-6 py-12 text-center text-muted-foreground">
+                            No resources for your course yet — check back soon.
+                        </div>
+                    )}
                     {resources.map((resource) => {
                         const Icon = TYPE_ICON[resource.type] || FileText;
                         return (
-                            <Card key={resource._id}>
-                                <CardContent>
+                            <Card key={resource._id} className="bg-card/60 transition hover:-translate-y-0.5 hover:border-primary/40">
+                                <CardContent className="flex h-full flex-col">
                                     <div className="flex items-center gap-2">
-                                        <Icon className="size-5 text-primary" />
-                                        <Badge variant="secondary">{resource.type}</Badge>
+                                        <span className="flex size-9 items-center justify-center rounded-xl bg-primary/15 text-primary"><Icon className="size-4" /></span>
+                                        <Badge variant="secondary" className="capitalize">{resource.type}</Badge>
                                     </div>
                                     <h5 className="mt-3 font-bold">{resource.title}</h5>
+                                    <div className="h-4" />
                                     {resource.description && (
-                                        <p className="mt-1 text-sm text-muted-foreground">{resource.description}</p>
+                                        <p className="mt-1 line-clamp-3 text-sm text-muted-foreground">{resource.description}</p>
                                     )}
-                                    <Button variant="outline" size="sm" className="mt-4 w-full" asChild>
+                                    <Button variant="outline" size="sm" className="mt-auto w-full pt-0" asChild>
                                         <a href={resource.url} target="_blank" rel="noopener noreferrer">
                                             Open <ExternalLink />
                                         </a>

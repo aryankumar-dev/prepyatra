@@ -65,30 +65,35 @@ function PrepLogs() {
             <p className="mt-2 text-muted-foreground">Track your preparation journey, monitor progress, and never lose sight of your learning goals.</p>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                    <p className="font-bold">📊 Your Preparation Dashboard</p>
-                    <p className="text-sm text-muted-foreground">Keep track of your daily prep sessions</p>
+                <div className="flex items-center gap-2">
+                    <p className="font-bold">Your Sessions</p>
+                    <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">{logs.length}</span>
                 </div>
-                <Button onClick={handleShow}>
+                <Button onClick={handleShow} className="shadow-lg shadow-primary/20">
                     <Plus /> Add New Log
                 </Button>
             </div>
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {logs.length === 0 && (
+                    <div className="col-span-full rounded-2xl border border-dashed border-border/80 px-6 py-12 text-center text-muted-foreground">
+                        No prep logs yet — log your first study session to start your streak.
+                    </div>
+                )}
                 {logs.map(log => (
-                    <Card key={log._id}>
+                    <Card key={log._id} className="bg-card/60 transition hover:-translate-y-0.5 hover:border-primary/40">
                         <CardContent>
-                            <h5 className="font-bold">{log.title}</h5>
-                            <p className="mt-1 text-sm text-muted-foreground">{log.description}</p>
-                            <div className="mt-3 flex flex-col gap-1 text-sm">
-                                <span className="flex items-center gap-1.5"><Clock className="size-4 text-primary" /> {log.timespend} mins</span>
-                                <span className="flex items-center gap-1.5"><Calendar className="size-4 text-primary" /> {new Date(log.createdAt).toLocaleDateString()}</span>
+                            <h5 className="text-lg font-bold">{log.title}</h5>
+                            <p className="mt-1 line-clamp-3 text-sm text-muted-foreground">{log.description}</p>
+                            <div className="mt-4 flex flex-wrap gap-2 text-xs">
+                                <span className="flex items-center gap-1.5 rounded-full bg-primary/15 px-2.5 py-1 font-semibold text-primary"><Clock className="size-3.5" /> {log.timespend} mins</span>
+                                <span className="flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-muted-foreground"><Calendar className="size-3.5" /> {new Date(log.createdAt).toLocaleDateString()}</span>
                             </div>
                             <div className="mt-4 flex gap-2">
                                 <Button size="sm" variant="outline" className="w-full" onClick={() => handleEditShow(log)}>
                                     <Pencil /> Edit
                                 </Button>
-                                <Button size="sm" variant="destructive" className="w-full" onClick={() => handleDelete(log._id)}>
+                                <Button size="sm" variant="outline" className="w-full hover:border-destructive/50 hover:text-destructive" onClick={() => handleDelete(log._id)}>
                                     <Trash2 /> Delete
                                 </Button>
                             </div>

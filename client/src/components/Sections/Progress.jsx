@@ -68,12 +68,12 @@ function Progress() {
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {stats.map(({ icon: Icon, label, value }) => (
-                    <Card key={label}>
+                    <Card key={label} className="bg-card/60 transition hover:-translate-y-0.5 hover:border-primary/40">
                         <CardContent className="flex flex-col items-center gap-2 py-6 text-center">
-                            <div className="flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                            <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/15 text-primary">
                                 <Icon className="size-6" />
                             </div>
-                            <p className="text-2xl font-extrabold">{value}</p>
+                            <p className="text-3xl font-extrabold tracking-tight">{value}</p>
                             <p className="text-sm text-muted-foreground">{label}</p>
                         </CardContent>
                     </Card>
