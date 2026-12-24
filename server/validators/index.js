@@ -224,24 +224,24 @@ const recruiterNetworkCreateValidator = () => {
       .isLength({ min: 3 })
       .withMessage("Name must be at least 3 characters long"),
     body("email")
-      .optional()
+      .optional({ values: "falsy" })
       .trim()
       .isEmail()
       .withMessage("Email is invalid"),
    body("phone")
-  .optional()
+  .optional({ values: "falsy" })
   .trim()
   .isMobilePhone("en-IN")  // Target Indian format
   .withMessage("Phone number is invalid"),
     body("company")
-      .optional()
+      .optional({ values: "falsy" })
       .trim()
       .notEmpty()
       .withMessage("Company is required")
       .isLength({ min: 3 })
       .withMessage("Company must be at least 3 characters long"),
     body("appliedFor")
-      .optional()
+      .optional({ values: "falsy" })
       .trim()
       .notEmpty()
       .withMessage("Applied for is required")
@@ -253,22 +253,22 @@ const recruiterNetworkCreateValidator = () => {
       .notEmpty()
       .withMessage("Status is required")
       .isIn(["screening", "in_progress", "interviewing", "offer_letter" , "rejected"])
-      .withMessage("Status must be one of the following: applied, interviewing, offer, rejected"),
+      .withMessage("Status must be one of: screening, in_progress, interviewing, offer_letter, rejected"),
     body("followUpDate")
-      .optional()     
+      .optional({ values: "falsy" })     
       .isISO8601()
       .withMessage("Follow-up date must be a valid date in ISO 8601 format"),
     body("lastInterviewDate")
-      .optional()   
+      .optional({ values: "falsy" })   
       .isISO8601()
       .withMessage("Last interview date must be a valid date in ISO 8601 format"),
     body("link")
-      .optional()
+      .optional({ values: "falsy" })
       .trim()
       .isURL()  
       .withMessage("Link must be a valid URL"),
     body("comments")
-      .optional()
+      .optional({ values: "falsy" })
       .trim()
       .notEmpty()
       .withMessage("Comments are required")
@@ -288,24 +288,24 @@ const recruiterNetworkEditValidator = () => {
       .isLength({ min: 3 })
       .withMessage("Name must be at least 3 characters long"),
     body("email")
-      .optional()
+      .optional({ values: "falsy" })
       .trim()
       .isEmail()
       .withMessage("Email is invalid"),
   body("phone")
-  .optional()
+  .optional({ values: "falsy" })
   .trim()
   .isMobilePhone("en-IN")  // Target Indian format
   .withMessage("Phone number is invalid"),
     body("company")
-      .optional()
+      .optional({ values: "falsy" })
       .trim()
       .notEmpty()
       .withMessage("Company is required")
       .isLength({ min: 3 })
       .withMessage("Company must be at least 3 characters long"),
     body("appliedFor")
-      .optional()
+      .optional({ values: "falsy" })
       .trim()
       .notEmpty()
       .withMessage("Applied for is required")
@@ -317,22 +317,22 @@ const recruiterNetworkEditValidator = () => {
       .notEmpty()
       .withMessage("Status is required")
        .isIn(["screening", "in_progress", "interviewing", "offer_letter" , "rejected"])
-      .withMessage("Status must be one of the following: applied, interviewing, offer, rejected"),
+      .withMessage("Status must be one of: screening, in_progress, interviewing, offer_letter, rejected"),
     body("followUpDate")
-      .optional()     
+      .optional({ values: "falsy" })     
       .isISO8601()
       .withMessage("Follow-up date must be a valid date in ISO 8601 format"),
     body("lastInterviewDate")
-      .optional()   
+      .optional({ values: "falsy" })   
       .isISO8601()
       .withMessage("Last interview date must be a valid date in ISO 8601 format"),
     body("link")
-      .optional()
+      .optional({ values: "falsy" })
       .trim()
       .isURL()  
       .withMessage("Link must be a valid URL"),
     body("comments")
-      .optional()
+      .optional({ values: "falsy" })
       .trim()
       .notEmpty()
       .withMessage("Comments are required")

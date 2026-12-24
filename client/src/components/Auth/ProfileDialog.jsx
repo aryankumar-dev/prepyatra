@@ -206,7 +206,7 @@ function ProfileDialog({ open, onOpenChange }) {
                                     <Label>Course you&apos;re preparing for</Label>
                                     <Select value={courseId} onValueChange={setCourseId}>
                                         <SelectTrigger className="h-10 w-full"><BookOpen className="text-muted-foreground" />
-                                            <SelectValue placeholder="Select a course" />
+                                            <SelectValue className="flex-1 text-left" placeholder="Select a course" />
                                         </SelectTrigger>
                                         <SelectContent>
                                             {courses.map((course) => (

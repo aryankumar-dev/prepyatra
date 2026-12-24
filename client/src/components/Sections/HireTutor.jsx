@@ -133,7 +133,7 @@ function HireTutor() {
                 </Button>
             </div>
 
-            <div className="mt-4 grid gap-3 md:grid-cols-2">
+            <div className="mt-4 grid items-start gap-3 md:grid-cols-2">
                 {requests.length === 0 && (
                     <div className="col-span-full flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border/80 px-6 py-12 text-center">
                         <span className="flex size-12 items-center justify-center rounded-2xl bg-primary/15 text-primary">
@@ -221,7 +221,7 @@ function HireTutor() {
                             <Label>Course</Label>
                             <Select value={courseId} onValueChange={setCourseId}>
                                 <SelectTrigger className="h-10 w-full"><BookOpen className="text-muted-foreground" />
-                                    <SelectValue placeholder="Select a course" />
+                                    <SelectValue className="flex-1 text-left" placeholder="Select a course" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     {courses.map((course) => (
