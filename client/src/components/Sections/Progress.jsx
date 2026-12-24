@@ -62,8 +62,8 @@ function Progress() {
     ];
 
     return (
-        <section className="mx-auto max-w-6xl px-6 py-10">
-            <p className="text-3xl font-extrabold text-primary">Track Your Progress</p>
+        <section id="progress" className="scroll-mt-24 mx-auto max-w-6xl px-6 py-10">
+            <h2 className="flex items-center gap-3 text-2xl font-bold tracking-tight sm:text-3xl"><span className="h-7 w-1.5 rounded-full bg-primary" />Track Your Progress</h2>
             <p className="mt-2 text-muted-foreground">Stay motivated with streak counters and progress tracking based on your Prep Logs.</p>
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

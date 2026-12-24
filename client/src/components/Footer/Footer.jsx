@@ -1,13 +1,13 @@
 function Footer() {
     return (
-        <footer className="border-t border-border/60 bg-background px-6 py-10">
-            <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
-                <div className="text-center sm:text-left">
-                    <span className="text-lg font-extrabold text-primary">PrepYatra</span>
-                    <p className="text-sm text-muted-foreground">By Aryan Kumar</p>
+        <footer className="mt-auto border-t border-border/60 px-6 py-8">
+            <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 sm:flex-row">
+                <div className="flex items-center gap-2">
+                    <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-sm font-extrabold text-primary-foreground">P</span>
+                    <span className="font-extrabold">Prep<span className="text-primary">Yatra</span></span>
                 </div>
                 <p className="text-sm text-muted-foreground">
-                    Built with ❤️ by <span className="font-bold text-primary">Aryan Kumar</span>
+                    © {new Date().getFullYear()} PrepYatra · Built with ❤️ by <span className="font-semibold text-primary">Aryan Kumar</span>
                 </p>
             </div>
         </footer>

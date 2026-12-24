@@ -57,8 +57,8 @@ function TutorRequests() {
     };
 
     return (
-        <section className="mx-auto max-w-6xl px-6 py-10">
-            <p className="text-3xl font-extrabold text-primary">✅ Your Accepted Courses</p>
+        <section id="requests" className="scroll-mt-24 mx-auto max-w-6xl px-6 py-10">
+            <h2 className="flex items-center gap-3 text-2xl font-bold tracking-tight sm:text-3xl"><span className="h-7 w-1.5 rounded-full bg-primary" />Your Accepted Courses</h2>
             <p className="mt-2 text-muted-foreground">Courses students have accepted you to tutor for.</p>
 
             <div className="mt-6 space-y-3">
@@ -85,7 +85,7 @@ function TutorRequests() {
                 ))}
             </div>
 
-            <p className="mt-12 text-3xl font-extrabold text-primary">🎓 Open Tuition Requests</p>
+            <h2 className="mt-12 flex items-center gap-3 text-2xl font-bold tracking-tight sm:text-3xl"><span className="h-7 w-1.5 rounded-full bg-primary" />Open Tuition Requests</h2>
             <p className="mt-2 text-muted-foreground">Students looking for a tutor. Express interest with a price to make an offer.</p>
 
             <div className="mt-6 space-y-3">

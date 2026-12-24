@@ -28,14 +28,14 @@ function Nav() {
         <>
             <Button
                 className="w-full justify-start md:w-auto md:justify-center"
-                variant={pathname === '/dashboard' ? 'default' : 'outline'}
+                variant={pathname === '/dashboard' ? 'default' : 'ghost'}
                 onClick={() => goTo('/dashboard')}
             >
                 <LayoutDashboard /> Dashboard
             </Button>
             <Button
                 className="w-full justify-start md:w-auto md:justify-center"
-                variant={pathname === '/chat' ? 'default' : 'outline'}
+                variant={pathname === '/chat' ? 'default' : 'ghost'}
                 onClick={() => goTo('/chat')}
             >
                 <Bot /> AI Interview
@@ -43,7 +43,7 @@ function Nav() {
             {user.role === 'admin' && (
                 <Button
                     className="w-full justify-start md:w-auto md:justify-center"
-                    variant={pathname === '/admin' ? 'default' : 'outline'}
+                    variant={pathname === '/admin' ? 'default' : 'ghost'}
                     onClick={() => goTo('/admin')}
                 >
                     <ShieldCheck /> Admin
@@ -51,14 +51,14 @@ function Nav() {
             )}
             <Button
                 className="w-full justify-start md:w-auto md:justify-center"
-                variant="outline"
+                variant="ghost"
                 onClick={() => { setMenuOpen(false); setProfileOpen(true); }}
             >
                 <UserCog /> Profile
             </Button>
             <Button
                 className="w-full justify-start md:w-auto md:justify-center"
-                variant="outline"
+                variant="ghost"
                 onClick={handleLogout}
             >
                 <LogOut /> Logout
@@ -72,12 +72,15 @@ function Nav() {
     );
 
     return (
-        <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur">
+        <header className="sticky top-0 z-40 border-b border-border/60 bg-background/70 backdrop-blur-xl">
             <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
-                <div>
-                    <span className="text-xl font-extrabold text-primary">PrepYatra</span>
-                    <p className="text-xs text-muted-foreground">By Aryan Kumar</p>
-                </div>
+                <button type="button" onClick={() => goTo("/")} className="flex items-center gap-2">
+                    <span className="flex size-9 items-center justify-center rounded-xl bg-primary font-extrabold text-primary-foreground">P</span>
+                    <span className="text-left leading-tight">
+                        <span className="block text-lg font-extrabold tracking-tight">Prep<span className="text-primary">Yatra</span></span>
+                        <span className="block text-[11px] text-muted-foreground">By Aryan Kumar</span>
+                    </span>
+                </button>
                 <div className="hidden items-center gap-2 md:flex">
                     {navButtons}
                 </div>

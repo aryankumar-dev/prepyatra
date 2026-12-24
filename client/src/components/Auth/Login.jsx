@@ -74,8 +74,12 @@ function Login() {
     }
 
     return (
-        <div className="flex min-h-screen items-center justify-center bg-background px-4">
-            <Card className="w-full max-w-md">
+        <div className="flex min-h-screen items-center justify-center flex-col gap-6 px-4 py-12">
+            <button type="button" onClick={() => router.push("/")} className="flex items-center gap-2 text-2xl font-extrabold tracking-tight">
+                <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-base text-primary-foreground">P</span>
+                <span>Prep<span className="text-primary">Yatra</span></span>
+            </button>
+            <Card className="w-full max-w-md border-border/60 bg-card/80 shadow-2xl shadow-black/30 backdrop-blur">
                 <CardHeader>
                     <CardTitle className="text-2xl">Login</CardTitle>
                     <CardDescription>Welcome back — sign in to continue your prep journey.</CardDescription>

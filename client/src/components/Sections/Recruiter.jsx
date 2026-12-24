@@ -73,8 +73,8 @@ function Recruiter() {
     useEffect(() => { fetchContacts(); }, []);
 
     return (
-        <section className="mx-auto max-w-6xl px-6">
-            <p className="text-3xl font-extrabold text-primary">📞 Recruiter Contacts</p>
+        <section id="recruiters" className="scroll-mt-24 mx-auto max-w-6xl px-6">
+            <h2 className="flex items-center gap-3 text-2xl font-bold tracking-tight sm:text-3xl"><span className="h-7 w-1.5 rounded-full bg-primary" />Recruiter Contacts</h2>
             <p className="mt-2 text-muted-foreground">Never lose track of your valuable recruiter connections.</p>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">

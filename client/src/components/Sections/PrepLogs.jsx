@@ -60,8 +60,8 @@ function PrepLogs() {
     };
 
     return (
-        <section className="mx-auto max-w-6xl px-6">
-            <p className="text-3xl font-extrabold text-primary">📝 Prep Logs</p>
+        <section id="preplogs" className="scroll-mt-24 mx-auto max-w-6xl px-6">
+            <h2 className="flex items-center gap-3 text-2xl font-bold tracking-tight sm:text-3xl"><span className="h-7 w-1.5 rounded-full bg-primary" />Prep Logs</h2>
             <p className="mt-2 text-muted-foreground">Track your preparation journey, monitor progress, and never lose sight of your learning goals.</p>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

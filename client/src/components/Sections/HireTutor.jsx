@@ -94,8 +94,8 @@ function HireTutor() {
     };
 
     return (
-        <section className="mx-auto max-w-6xl px-6 py-10">
-            <p className="text-3xl font-extrabold text-primary">🎓 Hire a Tutor</p>
+        <section id="tutor" className="scroll-mt-24 mx-auto max-w-6xl px-6 py-10">
+            <h2 className="flex items-center gap-3 text-2xl font-bold tracking-tight sm:text-3xl"><span className="h-7 w-1.5 rounded-full bg-primary" />Hire a Tutor</h2>
             <p className="mt-2 text-muted-foreground">Request a tutor for any course — we&apos;ll notify you when one is found.</p>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">

@@ -161,7 +161,7 @@ function AdminDashboard() {
     const isSectionVisible = (section) => selectedSections.length === 0 || selectedSections.includes(section);
 
     return (
-        <div className="min-h-screen bg-background">
+        <div className="min-h-screen">
             <Nav />
             <div className="mx-auto max-w-6xl px-6 py-10">
                 <h1 className="text-3xl font-extrabold">Admin Dashboard</h1>
