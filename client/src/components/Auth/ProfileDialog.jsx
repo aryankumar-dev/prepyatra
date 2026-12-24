@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
+import { Loader2, User, AtSign, Mail, Lock, KeyRound, Eye, EyeOff, BookOpen, Save } from "lucide-react";
 import {
     Dialog,
     DialogContent,
@@ -24,6 +24,33 @@ import {
 import apiClient from '@/services/apiClient';
 import { useAuth } from '@/context/AuthContext.jsx';
 import { getErrorMessage, getFieldErrors } from '@/lib/form-errors.js';
+
+function IconInput({ icon: Icon, className = "", ...props }) {
+    return (
+        <div className="relative">
+            <Icon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input className={`h-10 pl-9 ${className}`} {...props} />
+        </div>
+    );
+}
+
+function PasswordInput(props) {
+    const [show, setShow] = useState(false);
+    return (
+        <div className="relative">
+            <Lock className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input className="h-10 pl-9 pr-10" type={show ? "text" : "password"} {...props} />
+            <button
+                type="button"
+                onClick={() => setShow((v) => !v)}
+                className="absolute right-2 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:text-foreground"
+                aria-label={show ? "Hide password" : "Show password"}
+            >
+                {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+            </button>
+        </div>
+    );
+}
 
 function ProfileDialog({ open, onOpenChange }) {
     const { user, refresh } = useAuth();
@@ -103,23 +130,40 @@ function ProfileDialog({ open, onOpenChange }) {
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent>
+            <DialogContent className="gap-5 sm:max-w-lg">
                 <DialogHeader>
                     <DialogTitle>Account Settings</DialogTitle>
                     <DialogDescription>Manage your profile and password.</DialogDescription>
                 </DialogHeader>
 
+                <div className="flex items-center gap-4 rounded-2xl border border-border/60 bg-gradient-to-br from-primary/15 via-card to-card p-4">
+                    <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary text-xl font-extrabold uppercase text-primary-foreground">
+                        {(user?.fullName || user?.username || "?").split(" ").map((w) => w[0]).slice(0, 2).join("")}
+                    </span>
+                    <div className="min-w-0">
+                        <p className="truncate font-bold">{user?.fullName || "Your profile"}</p>
+                        <p className="truncate text-sm text-muted-foreground">{user?.email}</p>
+                        {user?.role && (
+                            <span className="mt-1.5 inline-block rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold capitalize text-primary">
+                                {user.role}
+                            </span>
+                        )}
+                    </div>
+                </div>
+
                 <Tabs defaultValue="profile">
                     <TabsList className="w-full">
-                        <TabsTrigger value="profile">Profile</TabsTrigger>
-                        <TabsTrigger value="password">Password</TabsTrigger>
+                        <TabsTrigger value="profile"><User /> Profile</TabsTrigger>
+                        <TabsTrigger value="password"><KeyRound /> Password</TabsTrigger>
                     </TabsList>
 
                     <TabsContent value="profile">
-                        <form className="space-y-4" onSubmit={handleProfileSubmit}>
+                        <form className="space-y-4 pt-3" onSubmit={handleProfileSubmit}>
+                            <div className="grid gap-4 sm:grid-cols-2">
                             <div className="space-y-2">
                                 <Label htmlFor="fullName">Full Name</Label>
-                                <Input
+                                <IconInput
+                                    icon={User}
                                     id="fullName"
                                     value={fullName}
                                     onChange={(e) => setFullName(e.target.value)}
@@ -131,7 +175,8 @@ function ProfileDialog({ open, onOpenChange }) {
 
                             <div className="space-y-2">
                                 <Label htmlFor="username">Username</Label>
-                                <Input
+                                <IconInput
+                                    icon={AtSign}
                                     id="username"
                                     value={username}
                                     onChange={(e) => setUsername(e.target.value)}
@@ -140,10 +185,12 @@ function ProfileDialog({ open, onOpenChange }) {
                                 />
                                 {profileErrors.username && <p className="text-sm text-destructive">{profileErrors.username}</p>}
                             </div>
+                            </div>
 
                             <div className="space-y-2">
                                 <Label htmlFor="email">Email</Label>
-                                <Input
+                                <IconInput
+                                    icon={Mail}
                                     id="email"
                                     type="email"
                                     value={email}
@@ -158,7 +205,7 @@ function ProfileDialog({ open, onOpenChange }) {
                                 <div className="space-y-2">
                                     <Label>Course you&apos;re preparing for</Label>
                                     <Select value={courseId} onValueChange={setCourseId}>
-                                        <SelectTrigger className="w-full">
+                                        <SelectTrigger className="h-10 w-full"><BookOpen className="text-muted-foreground" />
                                             <SelectValue placeholder="Select a course" />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -171,20 +218,19 @@ function ProfileDialog({ open, onOpenChange }) {
                                 </div>
                             )}
 
-                            <Button type="submit" className="w-full" disabled={profileLoading}>
-                                {profileLoading && <Loader2 className="animate-spin" />}
+                            <Button type="submit" className="h-10 w-full" disabled={profileLoading}>
+                                {profileLoading ? <Loader2 className="animate-spin" /> : <Save />}
                                 Save Changes
                             </Button>
                         </form>
                     </TabsContent>
 
                     <TabsContent value="password">
-                        <form className="space-y-4" onSubmit={handlePasswordSubmit}>
+                        <form className="space-y-4 pt-3" onSubmit={handlePasswordSubmit}>
                             <div className="space-y-2">
                                 <Label htmlFor="currentPassword">Current Password</Label>
-                                <Input
+                                <PasswordInput
                                     id="currentPassword"
-                                    type="password"
                                     value={currentPassword}
                                     onChange={(e) => setCurrentPassword(e.target.value)}
                                     aria-invalid={!!passwordErrors.currentPassword}
@@ -195,9 +241,8 @@ function ProfileDialog({ open, onOpenChange }) {
 
                             <div className="space-y-2">
                                 <Label htmlFor="newPassword">New Password</Label>
-                                <Input
+                                <PasswordInput
                                     id="newPassword"
-                                    type="password"
                                     value={newPassword}
                                     onChange={(e) => setNewPassword(e.target.value)}
                                     aria-invalid={!!passwordErrors.newPassword}
@@ -208,9 +253,8 @@ function ProfileDialog({ open, onOpenChange }) {
 
                             <div className="space-y-2">
                                 <Label htmlFor="confirmPassword">Confirm New Password</Label>
-                                <Input
+                                <PasswordInput
                                     id="confirmPassword"
-                                    type="password"
                                     value={confirmPassword}
                                     onChange={(e) => setConfirmPassword(e.target.value)}
                                     aria-invalid={!!passwordErrors.confirmPassword}
@@ -219,8 +263,8 @@ function ProfileDialog({ open, onOpenChange }) {
                                 {passwordErrors.confirmPassword && <p className="text-sm text-destructive">{passwordErrors.confirmPassword}</p>}
                             </div>
 
-                            <Button type="submit" className="w-full" disabled={passwordLoading}>
-                                {passwordLoading && <Loader2 className="animate-spin" />}
+                            <Button type="submit" className="h-10 w-full" disabled={passwordLoading}>
+                                {passwordLoading ? <Loader2 className="animate-spin" /> : <KeyRound />}
                                 Change Password
                             </Button>
                         </form>
