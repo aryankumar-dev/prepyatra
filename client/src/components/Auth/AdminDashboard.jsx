@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Users, GraduationCap, BookOpen, Handshake, Plus, Loader2, Ban, ShieldCheck, MailQuestion, Check, X } from "lucide-react";
+import { Users, GraduationCap, BookOpen, Handshake, Plus, Loader2, Ban, ShieldCheck, MailQuestion, Check, X, CalendarCheck, Clock, Inbox, Search, FilterX } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card.jsx";
 import { Button } from "@/components/ui/button.jsx";
 import { Badge } from "@/components/ui/badge.jsx";
@@ -37,6 +37,22 @@ const ROLE_VARIANT = {
     student: "outline",
 };
 
+const SectionTitle = ({ children, count }) => (
+    <h2 className="flex items-center gap-3 text-xl font-bold tracking-tight sm:text-2xl">
+        <span className="h-6 w-1.5 rounded-full bg-primary" />
+        {children}
+        {count !== undefined && (
+            <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">{count}</span>
+        )}
+    </h2>
+);
+
+const EmptyRow = ({ cols, text }) => (
+    <TableRow>
+        <TableCell colSpan={cols} className="py-10 text-center text-muted-foreground">{text}</TableCell>
+    </TableRow>
+);
+
 function AdminDashboard() {
     const { user, loading: authLoading } = useAuth();
     const router = useRouter();
@@ -54,6 +70,7 @@ function AdminDashboard() {
     const [fieldErrors, setFieldErrors] = useState({});
     const [actioningId, setActioningId] = useState(null);
     const [selectedSections, setSelectedSections] = useState([]);
+    const [userQuery, setUserQuery] = useState("");
 
     const fetchAll = () => {
         apiClient.getAdminStats().then((res) => setStats(res.data)).catch((error) => console.error(error));
@@ -145,9 +162,9 @@ function AdminDashboard() {
         { icon: GraduationCap, label: "Students", value: stats.totalStudents, section: "users" },
         { icon: Handshake, label: "Tutors", value: stats.totalTutors, section: "users" },
         { icon: BookOpen, label: "Courses", value: stats.totalCourses, section: "courses" },
-        { icon: Handshake, label: "Appointments", value: stats.totalAppointments, section: "appointments" },
-        { icon: Handshake, label: "Open Offers", value: stats.totalOpenRequests, section: "openOffers" },
-        { icon: Handshake, label: "Pending Offers", value: stats.totalOfferedRequests, section: "pendingOffers" },
+        { icon: CalendarCheck, label: "Appointments", value: stats.totalAppointments, section: "appointments" },
+        { icon: Inbox, label: "Open Offers", value: stats.totalOpenRequests, section: "openOffers" },
+        { icon: Clock, label: "Pending Offers", value: stats.totalOfferedRequests, section: "pendingOffers" },
         { icon: Ban, label: "Blocked Users", value: stats.totalBlockedUsers, section: "users" },
         { icon: MailQuestion, label: "Unblock Requests", value: stats.pendingUnblockRequests, section: "unblockRequests" },
     ] : [];
@@ -158,44 +175,71 @@ function AdminDashboard() {
         );
     };
 
+    const q = userQuery.trim().toLowerCase();
+    const filteredUsers = q
+        ? users.filter((u) => [u.fullName, u.email, u.role, u.courseId?.title].some((v) => v?.toLowerCase().includes(q)))
+        : users;
+
     const isSectionVisible = (section) => selectedSections.length === 0 || selectedSections.includes(section);
 
     return (
         <div className="min-h-screen">
             <Nav />
             <div className="mx-auto max-w-6xl px-6 py-10">
-                <h1 className="text-3xl font-extrabold">Admin Dashboard</h1>
-                <p className="mt-2 text-muted-foreground">Manage courses and monitor platform activity.</p>
+                <div className="relative overflow-hidden rounded-3xl border border-border/60 bg-gradient-to-br from-primary/15 via-card to-card p-8 sm:p-10">
+                    <div className="grid-bg pointer-events-none absolute inset-0 opacity-60" />
+                    <div className="relative">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                            <ShieldCheck className="size-3.5" /> Admin
+                        </span>
+                        <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Admin Dashboard</h1>
+                        <p className="mt-2 text-muted-foreground">Manage courses, users and monitor platform activity.</p>
+                    </div>
+                </div>
 
-                <div className="mt-6 grid gap-4 sm:grid-cols-3 lg:grid-cols-6">
-                    {statCards.map(({ icon: Icon, label, value, section }) => (
-                        <Card
-                            key={label}
-                            role="button"
-                            tabIndex={0}
-                            onClick={() => handleStatClick(section)}
-                            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") handleStatClick(section); }}
-                            className={`cursor-pointer transition-colors ${selectedSections.includes(section) ? "border-2 border-yellow-500" : ""}`}
-                        >
-                            <CardContent className="flex flex-col items-center gap-2 py-6 text-center">
-                                <Icon className="size-6 text-primary" />
-                                <p className="text-2xl font-extrabold">{value}</p>
-                                <p className="text-xs text-muted-foreground">{label}</p>
-                            </CardContent>
-                        </Card>
-                    ))}
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-sm text-muted-foreground">
+                        {selectedSections.length ? `Showing ${selectedSections.length} filtered section${selectedSections.length > 1 ? "s" : ""}` : "Click a card to filter sections"}
+                    </p>
+                    {selectedSections.length > 0 && (
+                        <Button size="sm" variant="ghost" onClick={() => setSelectedSections([])}>
+                            <FilterX /> Clear filter
+                        </Button>
+                    )}
+                </div>
+
+                <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                    {statCards.map(({ icon: Icon, label, value, section }) => {
+                        const active = selectedSections.includes(section);
+                        return (
+                            <button
+                                key={label}
+                                type="button"
+                                onClick={() => handleStatClick(section)}
+                                className={`group flex items-center gap-3 rounded-2xl border p-4 text-left transition hover:-translate-y-0.5 hover:border-primary/40 ${active ? "border-primary bg-primary/10" : "border-border/60 bg-card/60"}`}
+                            >
+                                <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl transition ${active ? "bg-primary text-primary-foreground" : "bg-primary/15 text-primary group-hover:bg-primary group-hover:text-primary-foreground"}`}>
+                                    <Icon className="size-5" />
+                                </span>
+                                <span>
+                                    <span className="block text-2xl font-extrabold leading-none">{value ?? 0}</span>
+                                    <span className="mt-1 block text-xs text-muted-foreground">{label}</span>
+                                </span>
+                            </button>
+                        );
+                    })}
                 </div>
 
                 {isSectionVisible("courses") && <section className="mt-12">
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                        <p className="text-2xl font-extrabold text-primary">Courses</p>
+                        <SectionTitle count={courses.length}>Courses</SectionTitle>
                         <Button onClick={() => setShowAddCourse(true)}>
                             <Plus /> Add Course
                         </Button>
                     </div>
-                    <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+                    <div className="mt-4 overflow-x-auto rounded-2xl border border-border/60 bg-card/40">
                         <Table>
-                            <TableHeader>
+                            <TableHeader className="bg-muted/40">
                                 <TableRow>
                                     <TableHead>Title</TableHead>
                                     <TableHead>Description</TableHead>
@@ -203,10 +247,11 @@ function AdminDashboard() {
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
+                                {courses.length === 0 && <EmptyRow cols={3} text="No courses yet." />}
                                 {courses.map((course) => (
                                     <TableRow key={course._id}>
-                                        <TableCell>{course.title}</TableCell>
-                                        <TableCell>{course.description || "—"}</TableCell>
+                                        <TableCell className="font-medium">{course.title}</TableCell>
+                                        <TableCell className="max-w-md truncate text-muted-foreground">{course.description || "—"}</TableCell>
                                         <TableCell>{new Date(course.createdAt).toLocaleDateString()}</TableCell>
                                     </TableRow>
                                 ))}
@@ -216,10 +261,16 @@ function AdminDashboard() {
                 </section>}
 
                 {isSectionVisible("users") && <section className="mt-12">
-                    <p className="text-2xl font-extrabold text-primary">All Users</p>
-                    <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                        <SectionTitle count={filteredUsers.length}>All Users</SectionTitle>
+                        <div className="relative w-full sm:w-72">
+                            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                            <Input className="pl-9" placeholder="Search name, email, role..." value={userQuery} onChange={(e) => setUserQuery(e.target.value)} />
+                        </div>
+                    </div>
+                    <div className="mt-4 overflow-x-auto rounded-2xl border border-border/60 bg-card/40">
                         <Table>
-                            <TableHeader>
+                            <TableHeader className="bg-muted/40">
                                 <TableRow>
                                     <TableHead>Name</TableHead>
                                     <TableHead>Email</TableHead>
@@ -231,9 +282,10 @@ function AdminDashboard() {
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
-                                {users.map((u) => (
+                                {filteredUsers.length === 0 && <EmptyRow cols={7} text="No users found." />}
+                                {filteredUsers.map((u) => (
                                     <TableRow key={u._id}>
-                                        <TableCell>{u.fullName}</TableCell>
+                                        <TableCell className="font-medium">{u.fullName}</TableCell>
                                         <TableCell>{u.email}</TableCell>
                                         <TableCell><Badge variant={ROLE_VARIANT[u.role]}>{u.role}</Badge></TableCell>
                                         <TableCell>{u.courseId?.title || "—"}</TableCell>
@@ -264,17 +316,17 @@ function AdminDashboard() {
                 </section>}
 
                 {isSectionVisible("openOffers") && <section className="mt-12">
-                    <p className="text-2xl font-extrabold text-primary">Open Offers</p>
+                    <SectionTitle count={openOffers.length}>Open Offers</SectionTitle>
                     <div className="mt-4 space-y-3">
                         {openOffers.length === 0 && (
-                            <Card>
+                            <Card className="border-dashed bg-transparent">
                                 <CardContent className="py-8 text-center text-muted-foreground">
                                     No open offers.
                                 </CardContent>
                             </Card>
                         )}
                         {openOffers.map((offer) => (
-                            <Card key={offer._id}>
+                            <Card key={offer._id} className="bg-card/60 transition hover:border-primary/40">
                                 <CardContent className="flex flex-wrap items-center justify-between gap-3">
                                     <div>
                                         <p className="font-bold">{offer.courseId?.title}</p>
@@ -293,17 +345,17 @@ function AdminDashboard() {
                 </section>}
 
                 {isSectionVisible("pendingOffers") && <section className="mt-12">
-                    <p className="text-2xl font-extrabold text-primary">Pending Offers</p>
+                    <SectionTitle count={pendingOffers.length}>Pending Offers</SectionTitle>
                     <div className="mt-4 space-y-3">
                         {pendingOffers.length === 0 && (
-                            <Card>
+                            <Card className="border-dashed bg-transparent">
                                 <CardContent className="py-8 text-center text-muted-foreground">
                                     No pending offers.
                                 </CardContent>
                             </Card>
                         )}
                         {pendingOffers.map((offer) => (
-                            <Card key={offer._id}>
+                            <Card key={offer._id} className="bg-card/60 transition hover:border-primary/40">
                                 <CardContent className="flex flex-wrap items-center justify-between gap-3">
                                     <div>
                                         <p className="font-bold">{offer.courseId?.title}</p>
@@ -322,17 +374,17 @@ function AdminDashboard() {
                 </section>}
 
                 {isSectionVisible("unblockRequests") && <section className="mt-12">
-                    <p className="text-2xl font-extrabold text-primary">Unblock Requests</p>
+                    <SectionTitle count={unblockRequests.length}>Unblock Requests</SectionTitle>
                     <div className="mt-4 space-y-3">
                         {unblockRequests.length === 0 && (
-                            <Card>
+                            <Card className="border-dashed bg-transparent">
                                 <CardContent className="py-8 text-center text-muted-foreground">
                                     No pending unblock requests.
                                 </CardContent>
                             </Card>
                         )}
                         {unblockRequests.map((req) => (
-                            <Card key={req._id}>
+                            <Card key={req._id} className="bg-card/60 transition hover:border-primary/40">
                                 <CardContent className="flex flex-wrap items-center justify-between gap-3">
                                     <div>
                                         <p className="font-bold">{req.userId?.fullName} ({req.userId?.email})</p>
@@ -362,10 +414,10 @@ function AdminDashboard() {
                 </section>}
 
                 {isSectionVisible("appointments") && <section className="mt-12">
-                    <p className="text-2xl font-extrabold text-primary">Appointments</p>
-                    <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+                    <SectionTitle count={appointments.length}>Appointments</SectionTitle>
+                    <div className="mt-4 overflow-x-auto rounded-2xl border border-border/60 bg-card/40">
                         <Table>
-                            <TableHeader>
+                            <TableHeader className="bg-muted/40">
                                 <TableRow>
                                     <TableHead>Student</TableHead>
                                     <TableHead>Tutor</TableHead>
@@ -374,6 +426,7 @@ function AdminDashboard() {
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
+                                {appointments.length === 0 && <EmptyRow cols={4} text="No appointments yet." />}
                                 {appointments.map((a) => (
                                     <TableRow key={a._id}>
                                         <TableCell>{a.studentId?.fullName}</TableCell>
